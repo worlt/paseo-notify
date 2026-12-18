@@ -1,10 +1,24 @@
-﻿# Paseo Notify
+<div align="center">
+  <img src="assets/paseo-notify-mark.svg" width="112" alt="Paseo Notify icon" />
+  <h1>Paseo Notify</h1>
+  <p><strong>Agent task notifications and history for Paseo</strong></p>
+  <p>
+    <img alt="Paseo plugin" src="https://img.shields.io/badge/Paseo-plugin-6750A4" />
+    <img alt="English and Simplified Chinese" src="https://img.shields.io/badge/languages-English%20%7C%20Simplified%20Chinese-blue" />
+    <img alt="Requires Paseo 0.20.3 or later" src="https://img.shields.io/badge/Paseo-0.20.3%2B-2E8B57" />
+  </p>
+  <p><a href="README.md">简体中文</a> · <a href="README.en.md">English</a></p>
+  <p>
+    <a href="#installation">Installation</a> ·
+    <a href="#getting-started">Getting started</a> ·
+    <a href="#recommended-desktop-notification-settings">Desktop settings</a> ·
+    <a href="#mobile-notifications-and-paseo-pulse">Mobile notifications</a>
+  </p>
+</div>
 
-**Agent task notifications and history for Paseo**
+---
 
-[简体中文](README.md) · [English](README.en.md)
-
-Paseo Notify sends reminders when an Agent task completes, fails, is canceled, or waits for permission. It also keeps a compact notification history in Paseo. The interface follows Paseo's language, showing Simplified Chinese for Chinese locales and English otherwise.
+Paseo Notify alerts you when an Agent task completes, fails, is canceled, or waits for permission. It also keeps a compact notification history in Paseo. The interface follows Paseo's language, showing Simplified Chinese for Chinese locales and English otherwise.
 
 Pair it with [Paseo Pulse](https://github.com/worlt/Paseo-Pulse). Notify adds task reminders to Paseo sessions, while Pulse enhances the Paseo experience on Android. The projects are installed and maintained separately.
 

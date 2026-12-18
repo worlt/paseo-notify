@@ -1,8 +1,22 @@
-﻿# Paseo Notify
+<div align="center">
+  <img src="assets/paseo-notify-mark.svg" width="112" alt="Paseo Notify 图标" />
+  <h1>Paseo Notify</h1>
+  <p><strong>Paseo Agent 任务通知与通知记录插件</strong></p>
+  <p>
+    <img alt="Paseo 插件" src="https://img.shields.io/badge/Paseo-plugin-6750A4" />
+    <img alt="支持简体中文和英文" src="https://img.shields.io/badge/languages-English%20%7C%20%E7%AE%80%E4%BD%93%E4%B8%AD%E6%96%87-blue" />
+    <img alt="Paseo 0.20.3 或更高版本" src="https://img.shields.io/badge/Paseo-0.20.3%2B-2E8B57" />
+  </p>
+  <p><a href="README.md">简体中文</a> · <a href="README.en.md">English</a></p>
+  <p>
+    <a href="#安装">安装指南</a> ·
+    <a href="#开始使用">开始使用</a> ·
+    <a href="#电脑端通知建议">电脑通知设置</a> ·
+    <a href="#手机通知与-paseo-pulse">手机通知说明</a>
+  </p>
+</div>
 
-**Paseo Agent 任务通知与通知记录插件**
-
-[简体中文](README.md) · [English](README.en.md)
+---
 
 Paseo Notify 会在 Agent 任务完成、失败、取消或等待权限时发送提醒，并在 Paseo 中保留精简通知记录。界面语言跟随 Paseo 设置，中文显示简体中文，其他语言显示英文。
 

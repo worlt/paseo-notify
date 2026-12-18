@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title">
+  <title id="title">Paseo Notify</title>
+  <rect width="128" height="128" rx="30" fill="#17182b" />
+  <path d="M43 85h42l-6-8V59a15 15 0 0 0-30 0v18l-6 8Z" fill="#fff" />
+  <path d="M57 91a7 7 0 0 0 14 0" fill="#fff" />
+  <circle cx="88" cy="42" r="8" fill="#8b6cff" />
+  <path d="M84 25a23 23 0 0 1 19 19" fill="none" stroke="#8b6cff" stroke-linecap="round" stroke-width="6" />
+</svg>

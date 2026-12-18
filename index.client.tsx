@@ -5,7 +5,7 @@ import type {
 } from "@getpaseo/plugin/client";
 import { SidebarRow } from "@getpaseo/plugin/client/ui";
 import { NotificationsScreen } from "./client/notifications-screen";
-import { useNotifyLocale, notifyText } from "./client/locale";
+import { notifyText, pluginMessages, useNotifyLocale } from "./client/locale";
 import { NotifySettingsScreen } from "./client/settings-screen";
 import {
   NOTIFY_SCREEN_ID,
@@ -15,14 +15,18 @@ import {
 import { AppState } from "react-native";
 import { focusQuerySubscription, reportFocusRpc } from "./shared/history";
 
-function isViewingAgent(client: PluginClientContext, agentId: string): boolean | null {
+function isViewingAgent(
+  client: PluginClientContext,
+  agentId: string
+): boolean | null {
   try {
     const state = AppState.currentState;
     if (!state || state === "unknown") return null;
     if (state !== "active") return false;
     // Paseo suppresses its own reminder while the selected agent stays visible.
     // A floating window can take keyboard focus without hiding this page.
-    const page = (globalThis as { document?: { visibilityState?: string } }).document;
+    const page = (globalThis as { document?: { visibilityState?: string } })
+      .document;
     if (page?.visibilityState === "hidden") return false;
 
     // Paseo 0.20.3 memoizes the same composer for both selectors. Never read its contents.
@@ -39,9 +43,11 @@ function NotificationsSidebarItem({
   currentScreen,
   openScreen,
 }: PluginSidebarItemProps) {
+  const locale = useNotifyLocale();
   return (
     <SidebarRow
       icon="Bell"
+      label={notifyText(locale, "通知记录", "Notification history")}
       active={currentScreen?.screenId === NOTIFY_SCREEN_ID}
       onPress={() => openScreen({ screenId: NOTIFY_SCREEN_ID })}
     />
@@ -57,35 +63,35 @@ export default function contribute(client: PluginClientContext) {
       title: "Paseo Notify",
       icon: "Bell",
       Component: NotifySettingsScreen,
-    }),
+    })
   );
 
   disposers.push(
     client.addScreen({
       id: NOTIFY_SCREEN_ID,
-      title: "Notification history",
+      title: pluginMessages.message("history"),
       Component: NotificationsScreen,
-    }),
+    })
   );
 
   disposers.push(
     client.addSidebarFooterItem({
       id: "notifications-entry",
-      title: "Notification history",
+      title: pluginMessages.message("history"),
       Component: NotificationsSidebarItem,
-    }),
+    })
   );
 
   disposers.push(
     client.addCommandCenterItem({
       id: "open-notifications",
-      title: "Open notification history",
+      title: pluginMessages.message("openHistory"),
       icon: "Bell",
       context: "global",
       onSelect({ openScreen }) {
         openScreen({ screenId: NOTIFY_SCREEN_ID });
       },
-    }),
+    })
   );
 
   disposers.push(
@@ -99,16 +105,20 @@ export default function contribute(client: PluginClientContext) {
         return;
       }
       openScreen({ screenId: NOTIFY_SCREEN_ID });
-    }),
+    })
   );
 
   try {
-    const subscription = client.subscribe(focusQuerySubscription, {}, ({ queryId, agentId }) => {
-      const focused = isViewingAgent(client, agentId);
-      void client.rpc(reportFocusRpc, { queryId, focused }).catch(() => {
-        // The server bounds the wait if the client disconnects mid-query.
-      });
-    });
+    const subscription = client.subscribe(
+      focusQuerySubscription,
+      {},
+      ({ queryId, agentId }) => {
+        const focused = isViewingAgent(client, agentId);
+        void client.rpc(reportFocusRpc, { queryId, focused }).catch(() => {
+          // The server bounds the wait if the client disconnects mid-query.
+        });
+      }
+    );
     void subscription.ready.catch(() => {});
     disposers.push(() => subscription.release());
   } catch {
@@ -127,4 +137,3 @@ export default function contribute(client: PluginClientContext) {
     }
   };
 }
-

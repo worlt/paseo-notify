@@ -7,11 +7,39 @@ const localeMessages = defineTranslations({
   },
 });
 
+export const pluginMessages = defineTranslations({
+  resources: {
+    en: {
+      history: "Notification history",
+      openHistory: "Open notification history",
+    },
+    "zh-CN": {
+      history: "通知记录",
+      openHistory: "打开通知记录",
+    },
+    zh: {
+      history: "通知记录",
+      openHistory: "打开通知记录",
+    },
+    "zh-Hans": {
+      history: "通知记录",
+      openHistory: "打开通知记录",
+    },
+    "zh-Hant": {
+      history: "通知记录",
+      openHistory: "打开通知记录",
+    },
+  },
+});
+
 export function useNotifyLocale() {
   const { locale } = useTranslation(localeMessages);
-  return locale.toLowerCase() === "zh" || locale.toLowerCase().startsWith("zh-")
-    ? "zh-CN"
-    : "en";
+  return resolveNotifyLocale(locale);
+}
+
+export function resolveNotifyLocale(locale: string) {
+  const normalized = locale.trim().toLowerCase();
+  return normalized === "zh" || normalized.startsWith("zh-") ? "zh-CN" : "en";
 }
 
 export function notifyText(locale: string, chinese: string, english: string) {

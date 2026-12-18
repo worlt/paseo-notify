@@ -1,20 +1,16 @@
-﻿{
-    "id":  "paseo-notify",
-    "name":  "Paseo Notify",
-    "description":  "Agent task notifications and history for Paseo",
-    "media":  [
-
-              ],
-    "requirements":  {
-                         "paseo":  "\u003e=0.20.3"
-                     },
-    "translations":  {
-                         "zh-CN":  {
-                                       "name":  "Paseo Notify",
-                                       "description":  "Paseo Agent 任务通知与通知记录",
-                                       "media":  [
-                                                     "assets/settings-zh-CN.png"
-                                                 ]
-                                   }
-                     }
+{
+  "id": "paseo-notify",
+  "name": "Paseo Notify",
+  "description": "Agent task notifications and history for Paseo",
+  "media": ["assets/settings-en.png"],
+  "requirements": {
+    "paseo": "\u003e=0.20.3"
+  },
+  "translations": {
+    "zh-CN": {
+      "name": "Paseo Notify",
+      "description": "Paseo Agent 任务通知与通知记录",
+      "media": ["assets/settings-zh-CN.png"]
+    }
+  }
 }

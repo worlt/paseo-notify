@@ -19,23 +19,6 @@ import {
 import { notifySettings } from "../shared/settings";
 import { notifyText, useNotifyLocale } from "./locale";
 
-const KIND_LABELS: Record<NotifyEventKind, string> = {
-  completed: "任务完成",
-  failed: "任务失败",
-  canceled: "任务已取消",
-  permission_waiting: "等待权限确认",
-};
-
-const DELIVERY_STATUS_LABELS: Record<NotifyDeliveryStatus, string> = {
-  sent: "已发送",
-  native_delegated: "由 Paseo 处理（仅记录）",
-  focus_unknown: "焦点未确认（仅记录）",
-  deduplicated: "已去重",
-  rate_limited: "已限流",
-  suppressed: "聚焦抑制",
-  failed: "发送失败",
-};
-
 function formatDisplayTime(isoTimestamp: string): string {
   const date = new Date(isoTimestamp);
   if (Number.isNaN(date.getTime())) {
@@ -73,7 +56,7 @@ export function NotificationsScreen({
   const subscriptionState = useSubscription(
     notifyHistorySubscription,
     subscriptionInput,
-    handleSnapshot,
+    handleSnapshot
   );
 
   useEffect(() => {
@@ -91,13 +74,19 @@ export function NotificationsScreen({
           return;
         }
         setInitialLoaded(true);
-        setErrorText("无法加载本地通知历史，请稍后重试。");
+        setErrorText(
+          notifyText(
+            locale,
+            "无法加载本地通知历史，请稍后重试。",
+            "Could not load notification history. Try again."
+          )
+        );
       });
 
     return () => {
       active = false;
     };
-  }, [listHistory]);
+  }, [listHistory, locale]);
 
   const handleClear = useCallback(() => {
     if (clearing) {
@@ -110,12 +99,18 @@ export function NotificationsScreen({
         setItems([]);
       })
       .catch(() => {
-        setErrorText("清空通知历史失败。");
+        setErrorText(
+          notifyText(
+            locale,
+            "清空通知历史失败。",
+            "Could not clear notification history."
+          )
+        );
       })
       .finally(() => {
         setClearing(false);
       });
-  }, [clearHistory, clearing]);
+  }, [clearHistory, clearing, locale]);
 
   const styles = useMemo(
     () => ({
@@ -220,7 +215,7 @@ export function NotificationsScreen({
         borderColor: theme.colors.border,
       },
     }),
-    [theme, layout.compact],
+    [theme, layout.compact]
   );
 
   const kindColor = useCallback(
@@ -235,15 +230,55 @@ export function NotificationsScreen({
           return theme.colors.statusWarning;
       }
     },
-    [theme.colors],
+    [theme.colors]
   );
 
   const historyStatusText =
     settings.status === "ready"
       ? settings.values.historyEnabled
-        ? `本地通知历史已开启（内存保留最近 100 条精简记录，当前 ${items.length} 条）。`
-        : "本地通知历史当前已关闭，可在 Settings → Plugins → Paseo Notify 中重新开启。"
-      : "正在读取通知设置…";
+        ? notifyText(
+            locale,
+            `本地通知历史已开启（内存保留最近 100 条精简记录，当前 ${items.length} 条）。`,
+            `Notification history is on. Up to 100 compact entries are kept in memory. ${items.length} currently stored.`
+          )
+        : notifyText(
+            locale,
+            "本地通知历史当前已关闭，可在 Settings → Plugins → Paseo Notify 中重新开启。",
+            "Notification history is off. You can turn it on in Settings → Plugins → Paseo Notify."
+          )
+      : notifyText(
+          locale,
+          "正在读取通知设置…",
+          "Loading notification settings…"
+        );
+
+  const kindLabels: Record<NotifyEventKind, string> = {
+    completed: notifyText(locale, "任务完成", "Task completed"),
+    failed: notifyText(locale, "任务失败", "Task failed"),
+    canceled: notifyText(locale, "任务已取消", "Task canceled"),
+    permission_waiting: notifyText(
+      locale,
+      "等待权限确认",
+      "Waiting for permission"
+    ),
+  };
+  const deliveryStatusLabels: Record<NotifyDeliveryStatus, string> = {
+    sent: notifyText(locale, "已发送", "Sent"),
+    native_delegated: notifyText(
+      locale,
+      "由 Paseo 处理（仅记录）",
+      "Handled by Paseo (recorded only)"
+    ),
+    focus_unknown: notifyText(
+      locale,
+      "焦点未确认（仅记录）",
+      "Focus unknown (recorded only)"
+    ),
+    deduplicated: notifyText(locale, "已去重", "Duplicate suppressed"),
+    rate_limited: notifyText(locale, "已限流", "Rate limited"),
+    suppressed: notifyText(locale, "聚焦抑制", "Suppressed while focused"),
+    failed: notifyText(locale, "发送失败", "Failed to send"),
+  };
 
   if (!initialLoaded && subscriptionState.status === "connecting") {
     return (
@@ -257,17 +292,29 @@ export function NotificationsScreen({
     <ScrollView style={styles.root} contentContainerStyle={styles.content}>
       <View style={styles.headerCard}>
         <View style={styles.headerRow}>
-          <Text style={styles.title}>{notifyText(locale, "Paseo Notify 通知记录", "Paseo Notify history")}</Text>
+          <Text style={styles.title}>
+            {notifyText(
+              locale,
+              "Paseo Notify 通知记录",
+              "Paseo Notify history"
+            )}
+          </Text>
           {items.length > 0 ? (
             <Pressable
               accessibilityRole="button"
-              accessibilityLabel="清空通知历史"
+              accessibilityLabel={notifyText(
+                locale,
+                "清空通知历史",
+                "Clear notification history"
+              )}
               disabled={clearing}
               onPress={handleClear}
               style={styles.clearButton}
             >
               <Text style={styles.clearButtonText}>
-                {clearing ? "清空中…" : "清空记录"}
+                {clearing
+                  ? notifyText(locale, "清空中…", "Clearing…")
+                  : notifyText(locale, "清空记录", "Clear history")}
               </Text>
             </Pressable>
           ) : null}
@@ -284,19 +331,35 @@ export function NotificationsScreen({
       {items.length === 0 ? (
         <View style={styles.emptyCard}>
           <Text style={styles.body}>
-            暂无通知记录。当 Agent 完成、失败、取消或等待权限确认时，符合开关条件的精简提醒会显示在这里。
+            {notifyText(
+              locale,
+              "暂无通知记录。当 Agent 完成、失败、取消或等待权限确认时，符合开关条件的精简提醒会显示在这里。",
+              "No notifications yet. Compact alerts appear here when an Agent completes, fails, is canceled, or waits for permission, if enabled."
+            )}
           </Text>
         </View>
       ) : (
         items.map((entry) => {
           const canOpenAgent = typeof navigation?.openAgent === "function";
-          const statusLabel = DELIVERY_STATUS_LABELS[entry.deliveryStatus];
+          const statusLabel = deliveryStatusLabels[entry.deliveryStatus];
           const showWorkspaceInMeta =
             entry.event.workspaceTitle !== entry.event.agentTitle &&
             entry.event.workspaceTitle !== "未命名工作区";
           const metaParts = [
-            ...(showWorkspaceInMeta ? [`工作区：${entry.event.workspaceTitle}`] : []),
-            `状态：${statusLabel}`,
+            ...(showWorkspaceInMeta
+              ? [
+                  notifyText(
+                    locale,
+                    `工作区：${entry.event.workspaceTitle}`,
+                    `Workspace: ${entry.event.workspaceTitle}`
+                  ),
+                ]
+              : []),
+            notifyText(
+              locale,
+              `状态：${statusLabel}`,
+              `Status: ${statusLabel}`
+            ),
           ];
 
           return (
@@ -313,8 +376,13 @@ export function NotificationsScreen({
               style={styles.itemCard}
             >
               <View style={styles.itemTopRow}>
-                <Text style={[styles.itemKind, { color: kindColor(entry.event.kind) }]}>
-                  {KIND_LABELS[entry.event.kind]}
+                <Text
+                  style={[
+                    styles.itemKind,
+                    { color: kindColor(entry.event.kind) },
+                  ]}
+                >
+                  {kindLabels[entry.event.kind]}
                 </Text>
                 <Text style={styles.itemTime}>
                   {formatDisplayTime(entry.event.occurredAt)}
@@ -332,4 +400,3 @@ export function NotificationsScreen({
     </ScrollView>
   );
 }
-

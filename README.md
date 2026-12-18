@@ -24,14 +24,44 @@ Paseo Notify 会在 Agent 任务完成、失败、取消或等待权限时发送
 
 ## 安装
 
-需要 Paseo `0.20.3` 或更高版本。插件目录审核通过后，可在 Paseo 插件目录中搜索 `Paseo Notify` 安装。目前审核仍在进行，可以从 Git 仓库安装：
+需要 Paseo `0.20.3` 或更高版本。Paseo Notify 是一个插件源码项目，不是需要单独安装的 APK 或压缩包应用。你可以直接从 GitHub 仓库安装，也可以下载源码 ZIP 后从本地目录安装。两种方式都不依赖插件目录上架。
+
+### 方式一：从 GitHub 安装
 
 1. 在要运行插件的 Paseo 主机上打开“设置 → 插件”。
-2. 确认主机的“启用插件”总开关已开启。插件是受信任代码，会在 Daemon 和 Paseo 客户端中运行，请先检查来源。
-3. 在“插件来源”中输入 `git:worlt/paseo-notify`，选择“安装插件”。
-4. 安装后启用 Paseo Notify，并确认状态为 `running`。从插件菜单打开设置。
+2. 确认该主机的“启用插件”总开关已开启。插件代码会在 Daemon 和 Paseo 客户端中运行，请先确认并信任源码。
+3. 在“插件来源”中输入 `git:worlt/paseo-notify`，然后选择“安装插件”。
+4. 安装后启用 Paseo Notify，确认状态为 `running`，再从插件菜单打开设置。
 
-也可以在 Daemon 主机上运行 `paseo plugin add git:worlt/paseo-notify`。具体步骤请参阅 [Paseo 插件指南](https://paseo.sh/docs/plugins.md)。
+也可以在运行 Daemon 的主机上执行：
+
+```bash
+paseo plugin install git:worlt/paseo-notify
+```
+
+### 方式二：下载源码 ZIP，在本地目录安装
+
+1. 打开 [Paseo Notify GitHub 仓库](https://github.com/worlt/paseo-notify)，选择 **Code → Download ZIP** 下载源码，或[直接下载 ZIP](https://github.com/worlt/paseo-notify/archive/refs/heads/main.zip)，然后解压。也可以用 Git 克隆仓库。
+2. 保留解压出来的 `paseo-notify` 项目文件夹，不要只选 `client` 或 `server` 子目录。正确的文件夹根目录中应有 `paseo-plugin.json`、`index.client.tsx` 和 `index.server.ts`。
+3. 把这个文件夹放到运行 Paseo Daemon 的主机上。若 Paseo 连接的是另一台主机，路径必须是那台主机能访问到的路径。
+4. 在 Paseo 的“设置 → 插件”中，将该文件夹的完整路径填入“插件来源”，然后选择“安装插件”。例如 Windows 路径 `C:\Users\你的用户名\Downloads\paseo-notify-main`，或 macOS/Linux 路径 `/home/你的用户名/paseo-notify-main`。
+5. 启用 Paseo Notify，并确认状态为 `running`。
+
+也可以在 Daemon 主机的终端中安装本地目录：
+
+```bash
+paseo plugin install "/path/to/paseo-notify-main"
+```
+
+Windows PowerShell 示例：
+
+```powershell
+paseo plugin install "C:\Users\你的用户名\Downloads\paseo-notify-main"
+```
+
+应用安装的是包含 `paseo-plugin.json` 的项目目录。普通使用者无需先运行 `npm install`；该命令用于开发依赖和本地检查。插件未出现在插件目录时，仍可按上面的 GitHub 或本地目录方式安装。
+
+> **安全提示**：Paseo 插件以受信任代码运行。服务端代码使用 Daemon 主机用户的权限，客户端代码在 Paseo 应用内运行。安装前请检查源码，并只安装你信任的仓库版本。
 
 ## 开始使用
 

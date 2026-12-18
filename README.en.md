@@ -24,14 +24,44 @@ Pair it with [Paseo Pulse](https://github.com/worlt/Paseo-Pulse). Notify adds ta
 
 ## Installation
 
-Requires Paseo `0.20.3` or later. Once registry review is complete, search for **Paseo Notify** in Paseo's plugin directory. While review is pending, install from Git:
+Requires Paseo `0.20.3` or later. Paseo Notify is a plugin source project, not a standalone APK or an app you install from an archive. You can install it directly from its GitHub repository or download the source ZIP and install the extracted local folder. Neither method depends on a plugin-directory listing.
 
-1. On the Paseo host that should run the plugin, open **Settings → Plugins**.
-2. Make sure the host-wide **Enable plugins** switch is on. Plugins are trusted code that runs in the Daemon and Paseo clients, so review the source before installing.
-3. Enter `git:worlt/paseo-notify` in **Plugin source** and select **Install plugin**.
-4. Enable Paseo Notify and confirm its status is `running`. Open its settings from the plugin menu.
+### Option 1: Install from GitHub
 
-You can also run `paseo plugin add git:worlt/paseo-notify` on the Daemon host. See the [Paseo plugin guide](https://paseo.sh/docs/plugins.md) for details.
+1. In Paseo, open **Settings → Plugins** on the host where the plugin should run.
+2. Make sure that host's **Enable plugins** switch is on. Plugin code runs in the Daemon and Paseo clients, so review and trust the source first.
+3. Enter `git:worlt/paseo-notify` in **Plugin source**, then select **Install plugin**.
+4. Enable Paseo Notify, confirm its status is `running`, and open its settings from the plugin menu.
+
+You can also run this on the machine running the Daemon:
+
+```bash
+paseo plugin install git:worlt/paseo-notify
+```
+
+### Option 2: Download the source ZIP and install the local folder
+
+1. Open the [Paseo Notify GitHub repository](https://github.com/worlt/paseo-notify), choose **Code → Download ZIP**, and extract the source, or [download the ZIP directly](https://github.com/worlt/paseo-notify/archive/refs/heads/main.zip). You can also clone the repository with Git.
+2. Keep the extracted `paseo-notify` project folder. Do not select only its `client` or `server` subfolder. The correct folder root contains `paseo-plugin.json`, `index.client.tsx`, and `index.server.ts`.
+3. Place that folder on the machine running the Paseo Daemon. If Paseo is connected to another host, use a path accessible on that host.
+4. In Paseo **Settings → Plugins**, enter the full folder path in **Plugin source** and select **Install plugin**. For example, `C:\Users\your-name\Downloads\paseo-notify-main` on Windows or `/home/your-name/paseo-notify-main` on macOS/Linux.
+5. Enable Paseo Notify and confirm its status is `running`.
+
+You can also install the local directory from a terminal on the Daemon host:
+
+```bash
+paseo plugin install "/path/to/paseo-notify-main"
+```
+
+Windows PowerShell example:
+
+```powershell
+paseo plugin install "C:\Users\your-name\Downloads\paseo-notify-main"
+```
+
+Install the project folder containing `paseo-plugin.json`. Regular users do not need to run `npm install` first. That command is for development dependencies and local checks. If the plugin is not listed in Paseo's directory, use either the GitHub or local-folder method above.
+
+> **Security note:** Paseo plugins run as trusted code. Server code has the Daemon user's permissions, and client code runs inside the Paseo app. Review the source and install only a repository version you trust.
 
 ## Getting started
 

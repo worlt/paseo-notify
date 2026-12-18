@@ -116,3 +116,7 @@ Check the Daemon and official push-service configuration, device pairing, operat
 - [Paseo plugin directory](https://paseo.sh/plugins) — Find the plugin after registry review
 
 Paseo Notify is an unofficial community plugin and is not affiliated with the Paseo team.
+
+## License
+
+This project is proprietary and all rights are reserved. Personal evaluation of the repository is permitted. Copying, modifying, distributing, selling, sublicensing, or creating derivative works requires prior written permission from the copyright holder. See [LICENSE](LICENSE).

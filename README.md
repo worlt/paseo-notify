@@ -116,3 +116,7 @@ paseo plugin install "C:\Users\你的用户名\Downloads\paseo-notify-main"
 - [Paseo 插件目录](https://paseo.sh/plugins) — 审核通过后可在此查找
 
 Paseo Notify 是非官方社区插件，与 Paseo 官方团队无隶属关系。
+
+## 许可证
+
+本项目为专有软件，保留全部权利。允许个人查看仓库进行评估。复制、修改、分发、销售、再许可或创建衍生作品，必须事先取得版权所有者的书面许可。详见 [LICENSE](LICENSE)。

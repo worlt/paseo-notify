@@ -1,6 +1,7 @@
 {
   "name": "paseo-notify",
   "private": false,
+  "license": "UNLICENSED",
   "version": "1.0.0",
   "files": [
     "paseo-plugin.json",

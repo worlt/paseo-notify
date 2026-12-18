@@ -26,6 +26,10 @@ const DETAIL_LEVEL_OPTIONS: readonly { label: string; value: NotifyDetailLevel }
 export function NotifySettingsScreen({ theme, layout }: PluginSurfaceProps) {
   const settings = useSettings(notifySettings);
   const locale = useNotifyLocale();
+  const detailLevelOptions: readonly { label: string; value: NotifyDetailLevel }[] = [
+    { label: notifyText(locale, "????????????????????????????", "Short summary (redacted reply preview, error, or permission type)") , value: "summary" },
+    { label: notifyText(locale, "????????????????????", "Minimal (status and workspace only, no reply preview)"), value: "minimal" },
+  ];
 
   const styles = useMemo(
     () => ({
@@ -226,7 +230,7 @@ export function NotifySettingsScreen({ theme, layout }: PluginSurfaceProps) {
             label={notifyText(locale, "通知正文详细程度", "Notification detail") }
             hint="默认仅发送最小信息，不发送完整提示词、对话内容、代码、终端输出或凭据。"
             value={values.detailLevel}
-            options={DETAIL_LEVEL_OPTIONS}
+            options={detailLevelOptions}
             disabled={saving}
             onValueChange={(next) => updateField("detailLevel", next)}
           />

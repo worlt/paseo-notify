@@ -119,4 +119,5 @@ Paseo Notify is an unofficial community plugin and is not affiliated with the Pa
 
 ## License
 
-This project is licensed under the GNU General Public License v3.0 only. You may use, study, modify, and distribute it under the terms of that license. See [LICENSE](LICENSE).
+
+This project is licensed under the GNU Affero General Public License v3.0 only (AGPL-3.0-only). The complete license text is in [LICENSE](LICENSE).

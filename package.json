@@ -1,9 +1,10 @@
 {
   "name": "paseo-notify",
   "private": false,
-  "license": "GPL-3.0-only",
+  "license": "AGPL-3.0-only",
   "version": "1.0.0",
   "files": [
+    "LICENSE",
     "paseo-plugin.json",
     "OVERVIEW.md",
     "OVERVIEW.*.md",

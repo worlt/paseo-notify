@@ -119,4 +119,5 @@ Paseo Notify 是非官方社区插件，与 Paseo 官方团队无隶属关系。
 
 ## 许可证
 
-本项目仅按 GNU 通用公共许可证第 3 版授权。你可以根据该许可证使用、学习、修改和分发本项目。详见 [LICENSE](LICENSE)。
+
+本项目仅按 GNU Affero 通用公共许可证第 3 版（AGPL-3.0-only）授权。完整许可证文本见 [LICENSE](LICENSE)。
